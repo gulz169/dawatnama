@@ -51,6 +51,9 @@ Kya naya hai (v3)
 - Category view + mobile polish (2 Dec): category khulte hi hero/feat/
   steps/chips gayab — sirf us category ke cards + back button + language
   button; mobile par 2-column card grid, chhota header, safe-area padding.
+- Compact hero (2 Dec): hero taqreeban aik tihaai chhota — kam padding,
+  chhota title, qareeb search aur stats; mobile par chhote floating cards;
+  chips wali scrollbar chhupa di.
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein
