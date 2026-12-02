@@ -185,6 +185,8 @@
     const sr = $('#search'); if (sr) sr.value = '';
   }
   function renderHome() {
+    /* Category khuli ho to sirf cards dikhein — hero/feat/steps/chips gayab */
+    $('#home').classList.toggle('catview', S.cat !== 'all');
     $('#chips').innerHTML = CATS.map(c =>
       '<button class="chip ' + (S.cat === c ? 'on' : '') + '" data-cat="' + c + '">' + t('cat_' + c) + ' <i>' + catCount(c) + '</i></button>').join('');
     const q = (S.q || '').trim().toLowerCase();
@@ -650,8 +652,9 @@
     };
   }
 
+  $('#backBtn').onclick = () => { clearSearch(); S.cat = 'all'; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   $('#chips').addEventListener('click', e => {
-    const b = e.target.closest('[data-cat]'); if (b) { clearSearch(); S.cat = b.dataset.cat; renderHome(); }
+    const b = e.target.closest('[data-cat]'); if (b) { clearSearch(); S.cat = b.dataset.cat; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
   $('#grid').addEventListener('click', e => {
     const catBtn = e.target.closest('[data-cat]');

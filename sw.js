@@ -1,7 +1,7 @@
 /* Dawatnama service worker — app shell cache + offline fallback.
    Har nayi release par VERSION badha dein (v1 -> v2 ...), warna purani
    files cache mein rehti hain aur update nazar nahi aata. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'dawatnama-' + VERSION;
 
 const APP_SHELL = [

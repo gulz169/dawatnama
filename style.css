@@ -23,6 +23,14 @@ body.en{font-family:'Poppins','Noto Naskh Arabic',system-ui,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
 .hidden{display:none !important}
 
+/* Category view: sirf cards + back + language — hero/feat/steps/chips gayab */
+#backBtn{display:none}
+#home.catview .hero,#home.catview .feat,#home.catview .steps,#home.catview .chips{display:none}
+#home.catview #backBtn{display:inline-flex;align-items:center;gap:6px}
+[dir="rtl"] #backBtn .arr{display:inline-block;transform:scaleX(-1)}
+#home.catview #installBtn{display:none !important}
+#home.catview #grid{padding-top:18px}
+
 /* ---------- Home ---------- */
 .hbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(120deg,rgba(8,58,46,.92),rgba(15,92,74,.88) 60%,rgba(20,107,82,.9));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 14px rgba(0,0,0,.18);border-bottom:1px solid rgba(212,175,55,.6)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px}
@@ -215,6 +223,17 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);
 
 /* ---------- Mobile ---------- */
 @media (max-width:820px){
+  .hbar{padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .brand{font-size:17px;gap:8px}
+  .brand img{width:34px;height:34px}
+  .pill{padding:6px 12px}
+  .hbtns{gap:6px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  #grid{padding:10px 12px 24px}
+  .stats{gap:10px}
+  .stats div{min-width:96px;padding:8px 14px}
+  .cathead{flex-wrap:wrap}
+  .privacy{padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))}
   .hero{padding:34px 16px 28px}
   .hero h1{font-size:27px}
   .feat{flex-direction:column;text-align:center;padding:18px}
