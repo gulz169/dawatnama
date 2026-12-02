@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Category view: sirf cards + back + language — hero/feat/steps/chips gayab */
 #backBtn{display:none}
-#home.catview .hero,#home.catview .feat,#home.catview .steps,#home.catview .chips{display:none}
+#home.catview .topsearch,#home.catview .feat,#home.catview .steps,#home.catview .chips{display:none}
 #home.catview #backBtn{display:inline-flex;align-items:center;gap:6px}
 [dir="rtl"] #backBtn .arr{display:inline-block;transform:scaleX(-1)}
 #home.catview #installBtn{display:none !important}
@@ -40,47 +40,26 @@ body.en .brand b{font-family:'Playfair Display',serif;letter-spacing:.06em;font-
 .hbtns{display:flex;gap:8px;align-items:center}
 .pill.install{background:linear-gradient(120deg,var(--gold2),var(--gold));border-color:var(--gold);color:#222;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 
-/* Hero: halka ivory + gehra sabz — saaf, roshan, card showcase ke saath */
-.hero{
-  background:
-    radial-gradient(circle at 85% 8%, rgba(212,175,55,.16), transparent 46%),
-    radial-gradient(circle at 8% 90%, rgba(15,92,74,.08), transparent 42%),
-    linear-gradient(180deg,#fdf9ec,#f6f3ec);
-  color:var(--ink);text-align:start;padding:30px 18px 26px;position:relative;overflow:hidden;
-}
-.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#d4af37 30%,#f6c453 50%,#d4af37 70%,transparent);z-index:3}
-.spark{position:absolute;color:var(--gold);opacity:.85;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
-.spark.s1{top:16%;inset-inline-start:9%;font-size:20px}
-.spark.s2{top:24%;inset-inline-end:11%;font-size:15px;animation-delay:1.1s}
-.spark.s3{bottom:20%;inset-inline-start:16%;font-size:13px;animation-delay:2s}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:.95;transform:scale(1.15) rotate(20deg)}}
-.hero-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:40px;position:relative;z-index:2}
-.hero-copy{flex:1;min-width:0}
-.hero .eyebrow{margin:0 0 6px;color:#9a7b1e;letter-spacing:.35em;font-size:13px;font-weight:600}
-.hero h1{margin:0 0 8px;font-size:32px;line-height:1.5;color:var(--g)}
-body.en .hero h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1.2}
-.hero-copy>p{margin:0;color:var(--mut);line-height:1.7}
-.searchwrap{position:relative;max-width:520px;margin:16px 0 0}
+/* Hero hata diya — sirf chhoti si search bar rehti hai */
+.topsearch{max-width:1100px;margin:0 auto;padding:18px 18px 2px}
+.topsearch .searchwrap{margin:0 auto}
+.topsearch .searchwrap input{box-shadow:0 4px 14px rgba(20,60,45,.12)}
+.topsearch .searchwrap input:focus{box-shadow:0 4px 14px rgba(20,60,45,.12),0 0 0 3px var(--gold2)}
+
+
+.searchwrap{position:relative;max-width:520px;margin:14px auto 0}
 .searchico{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--g);opacity:.8}
 .searchwrap input{
-  width:100%;padding:11px 18px;padding-inline-start:46px;border:1px solid var(--line);border-radius:999px;
+  width:100%;padding:11px 18px;padding-inline-start:46px;border:0;border-radius:999px;
   font:inherit;font-size:15px;background:#fff;color:var(--ink);
-  box-shadow:0 8px 24px rgba(20,60,45,.12);outline:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);outline:none;
 }
-.searchwrap input:focus{box-shadow:0 8px 24px rgba(20,60,45,.12),0 0 0 3px var(--gold2)}
-.stats{display:flex;justify-content:flex-start;gap:22px;margin-top:16px;flex-wrap:wrap}
-.stats div{background:transparent;border:0;border-radius:0;padding:0;min-width:0;text-align:start}
-.stats b{display:block;font-size:22px;color:#9a7b1e}
-body.en .stats b{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:.02em}
-.stats span{font-size:13px;color:var(--mut)}
-/* Showcase: asli card bara, peeche doosra card jhalakta hua */
-.hero-show{position:relative;flex:0 0 280px;height:300px}
-.show-main{position:absolute;left:0;top:18px;width:200px;height:267px;object-fit:cover;border:4px solid #fff;outline:1px solid rgba(212,175,55,.8);outline-offset:3px;border-radius:8px;box-shadow:0 24px 50px rgba(20,60,45,.3);transform:rotate(-4deg)}
-.show-back{position:absolute;right:0;top:0;width:160px;height:213px;object-fit:cover;border:4px solid #fff;outline:1px solid rgba(212,175,55,.6);outline-offset:3px;border-radius:8px;box-shadow:0 18px 40px rgba(20,60,45,.25);transform:rotate(6deg)}
+.searchwrap input:focus{box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 3px var(--gold2)}
+
 
 /* Featured: Complete Wedding Set */
 .feat{
-  max-width:1100px;margin:-18px auto 0;padding:20px 22px;display:flex;align-items:center;gap:18px;
+  max-width:1100px;margin:14px auto 0;padding:20px 22px;display:flex;align-items:center;gap:18px;
   background:linear-gradient(120deg,#fff8e1,#fdeec2 55%,#fff3cf);border:1px solid #ecd28a;border-radius:18px;
   box-shadow:0 12px 30px rgba(180,140,40,.18);position:relative;z-index:2;
   margin-left:auto;margin-right:auto;width:calc(100% - 36px);
@@ -213,17 +192,9 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);
   .hbtns{gap:6px}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   #grid{padding:10px 12px 24px}
-  .stats{justify-content:center;gap:16px}
   .cathead{flex-wrap:wrap}
   .privacy{padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))}
-  .hero{padding:24px 16px 20px}
-  .hero-inner{flex-direction:column;gap:18px;text-align:center}
-  .hero-copy{text-align:center}
-  .hero h1{font-size:26px}
-  .searchwrap{margin:14px auto 0}
-  .hero-show{flex:none;width:250px;height:260px;margin:0 auto}
-  .show-main{left:4px;top:14px;width:165px;height:220px}
-  .show-back{right:4px;width:135px;height:180px}
+  .topsearch{padding:14px 12px 2px}
   .feat{flex-direction:column;text-align:center;padding:18px}
   .feat-art{display:none}
   .chips{flex-wrap:nowrap;justify-content:flex-start}

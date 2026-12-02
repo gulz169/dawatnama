@@ -54,6 +54,15 @@ Kya naya hai (v3)
 - Compact hero (2 Dec): hero taqreeban aik tihaai chhota — kam padding,
   chhota title, qareeb search aur stats; mobile par chhote floating cards;
   chips wali scrollbar chhupa di.
+- Naya hero (2 Dec): purana gehra sabz photo wala hero hata kar halka
+  ivory split hero — left: title + search + stats, right: asli cards ka
+  showcase (Mehndi bara, Walima peeche jhalakta hua); mobile par neeche.
+  REVERT (2 Dec): user ko naya hero pehle se bura aur bara laga — purana
+  compact gehra hero wapas, sirf ooper halki si zeenat (sunahri lakeerein
+  + chhota heera) add ki.
+- Hero khatm (2 Dec): user ne hero bilkul hatane ko kaha — poora hero
+  section delete; sirf chhoti si search bar header ke neeche rehti hai
+  (category view mein woh bhi chhup jati hai).
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein
