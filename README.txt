@@ -43,8 +43,9 @@ Kya naya hai (v3)
   bhej dein), sunahri ★ Premium chip, card par hover karte hi sunahri lakeer,
   aur neeche gehra sabz premium footer. Default language English hai
   (Urdu upar wale button se).
-- Naya logo aur favicon: sunahri mehrab (arch) ke andar hilal aur sitare,
-  gehri sabz background par — logo.svg aur icons/icon-192.png + icon-512.png.
+- Naya logo aur favicon (2 Dec): AI se banaya gaya sunahra mor (golden
+  peacock) gehri sabz background par — icons/icon-192.png + icon-512.png
+  + icon-maskable-512.png (header, favicon aur install icon — teeno yahi).
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein
@@ -71,7 +72,8 @@ Tab/page band karte hi card aur uploaded images khatam.
 Naam / logo badalna
 -------------------
 - Naam aur tagline:  config.js
-- Logo:              logo.svg  (aur icons/icon-192.png, icons/icon-512.png)
+- Logo:              icons/icon-192.png, icons/icon-512.png,
+                     icons/icon-maskable-512.png (sunahra mor — AI logo)
 - Rang:              style.css ke shuru mein :root { --g, --gold }
 - manifest.json mein "name" bhi badal dein
 
