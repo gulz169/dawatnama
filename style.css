@@ -52,17 +52,17 @@ body.en .brand b{font-family:'Playfair Display',serif;letter-spacing:.06em;font-
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:.95;transform:scale(1.15) rotate(20deg)}}
 /* Floating invitation cards — mobile par neeche strip, desktop par sides par tairte hue */
 .float-cards{display:flex;justify-content:center;gap:12px;margin-top:20px;pointer-events:none;position:relative;z-index:2}
-.fcard{width:84px;border:3px solid rgba(246,196,83,.95);outline:1px solid rgba(246,196,83,.55);outline-offset:3px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:floaty 6s ease-in-out infinite}
-.fcard.f1{--r:-7deg}
-.fcard.f2{--r:6deg;animation-delay:1.4s}
+.fcard{width:84px;height:112px;object-fit:cover;border:3px solid rgba(246,196,83,.95);outline:1px solid rgba(246,196,83,.55);outline-offset:3px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:floaty 8s ease-in-out infinite}
+.fcard.f1{--r:-5deg}
+.fcard.f2{--r:5deg;animation-delay:1.4s}
 .fcard.f3{--r:-4deg;animation-delay:2.6s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(var(--r))}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
 @media (min-width:1100px){
   .float-cards{position:absolute;inset:0;display:block;margin-top:0;z-index:1}
-  .fcard{position:absolute;width:150px}
-  .fcard.f1{top:12%;inset-inline-start:3.5%}
-  .fcard.f2{top:9%;inset-inline-end:3.5%}
-  .fcard.f3{top:auto;bottom:9%;inset-inline-start:12%;width:118px}
+  .fcard{position:absolute;width:120px;height:160px}
+  .fcard.f1{top:14%;inset-inline-start:4.5%}
+  .fcard.f2{top:8%;inset-inline-end:4.5%}
+  .fcard.f3{top:auto;bottom:8%;inset-inline-end:4.5%;width:96px;height:128px}
 }
 .hero-inner{max-width:760px;margin:0 auto;border:1px solid rgba(246,196,83,.5);outline:1px solid rgba(246,196,83,.28);outline-offset:7px;border-radius:4px;padding:30px 22px 28px;position:relative;z-index:2}
 .eyebrow{margin:0 0 6px;color:var(--gold2);letter-spacing:.35em;font-size:13px}
