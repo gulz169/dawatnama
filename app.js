@@ -19,7 +19,7 @@
       feat_sub: 'مہندی، بارات اور ولیمہ — تینوں تقریبات ایک ہی کارڈ پر، ایک ہی انداز میں۔',
       feat_btn: 'تینوں والے کارڈ دیکھیں',
       step1_t: 'ڈیزائن چنیں', step1_s: '238 میں سے اپنی پسند کا کارڈ چنیں — یا صرف پریمیم دیکھیں۔',
-      step1_s_wish: '72 میں سے اپنی پسند کا کارڈ چنیں — یا صرف پریمیم دیکھیں۔',
+      step1_s_wish: '84 میں سے اپنی پسند کا کارڈ چنیں — یا صرف پریمیم دیکھیں۔',
       step2_t: 'نام اور تفصیل بدلیں', step2_s: 'نام، تاریخ، مقام اور رنگ اپنی مرضی سے لکھیں۔',
       step2_s_wish: 'مبارکباد، پیغام اور نام اپنی مرضی سے لکھیں۔',
       step3_t: 'ڈاؤن لوڈ / شیئر کریں', step3_s: 'PNG یا PDF میں محفوظ کریں، یا سیدھا واٹس ایپ پر بھیجیں۔',
@@ -31,6 +31,7 @@
       mode_invite: '💌 دعوتی کارڈ', mode_wish: '🎉 مبارکبادی کارڈ',
       cat_w_eid: 'عید', cat_w_ramadan: 'رمضان', cat_w_birthday: 'سالگرہ',
       cat_w_congrats: 'مبارکباد', cat_w_thanks: 'شکریہ', cat_w_getwell: 'صحت یابی',
+      cat_w_photo: 'تصویر والی',
       no_result: 'اس تلاش پر کوئی کارڈ نہیں ملا — کوئی اور لفظ آزمائیں۔',
       view_all: 'سب دیکھیں',
       privacy: '🔒 آپ کا سارا ڈیٹا صرف آپ کے براؤزر میں رہتا ہے۔ ہم کچھ بھی سرور پر اپلوڈ نہیں کرتے، اور صفحہ بند کرتے ہی سب ختم ہو جاتا ہے۔',
@@ -70,7 +71,7 @@
       feat_sub: 'Mehndi, Barat & Walima — all three celebrations on one card, in one matching style.',
       feat_btn: 'See the 3-in-1 cards',
       step1_t: 'Pick a design', step1_s: 'Choose from 238 cards — or browse Premium only.',
-      step1_s_wish: 'Choose from 72 cards — or browse Premium only.',
+      step1_s_wish: 'Choose from 84 cards — or browse Premium only.',
       step2_t: 'Make it yours', step2_s: 'Edit the names, date, venue and colours your way.',
       step2_s_wish: 'Edit the greeting, message and name your way.',
       step3_t: 'Download or share', step3_s: 'Save as PNG or PDF, or send straight to WhatsApp.',
@@ -82,6 +83,7 @@
       mode_invite: '💌 Invitations', mode_wish: '🎉 Wishing Cards',
       cat_w_eid: 'Eid', cat_w_ramadan: 'Ramadan', cat_w_birthday: 'Birthday',
       cat_w_congrats: 'Congratulations', cat_w_thanks: 'Thank You', cat_w_getwell: 'Get Well Soon',
+      cat_w_photo: 'Photo Wishes',
       no_result: 'No card matched that search — try another word.',
       view_all: 'View all',
       privacy: '🔒 All your data stays in your browser. Nothing is uploaded to any server, and everything disappears when you close the page.',
@@ -121,8 +123,8 @@
   const CATS = ['all', 'premium', 'complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
   const SECTIONS = ['complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
   /* Wishing cards: alag duniya — apni categories, apne templates, apni vibe */
-  const WCATS = ['all', 'premium', 'w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell'];
-  const WSECTIONS = ['w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell'];
+  const WCATS = ['all', 'premium', 'w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell', 'w_photo'];
+  const WSECTIONS = ['w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell', 'w_photo'];
   const inMode = x => (x.kind || 'invite') === S.mode;
   /* Editor mein "ready-made photos" — Unsplash, pehle se check ki hui tasveerein */
   const U200 = id => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=200&q=70';

@@ -76,7 +76,8 @@
     w_birthday: { ur: 'سالگرہ مبارک', en: 'Happy Birthday' },
     w_congrats: { ur: 'مبارک ہو', en: 'Congratulations' },
     w_thanks: { ur: 'شکریہ', en: 'Thank You' },
-    w_getwell: { ur: 'جلد صحت یاب ہوں', en: 'Get Well Soon' }
+    w_getwell: { ur: 'جلد صحت یاب ہوں', en: 'Get Well Soon' },
+    w_photo: { ur: 'نیک تمنائیں', en: 'Best Wishes' }
   };
   const INV = {
     mehndi: { ur: 'آپ کو مہندی کی خوبصورت تقریب میں شرکت کی دلی دعوت دی جاتی ہے', en: 'You are warmly invited to join us for the Mehndi celebration of' },
@@ -96,7 +97,8 @@
     w_birthday: { ur: 'اللہ کرے آپ کی زندگی کا ہر دن اسی طرح روشن اور خوشگوار ہو', en: 'May every day of your life shine as bright and beautiful as this one' },
     w_congrats: { ur: 'آپ کی کامیابی پر دل کی گہرائیوں سے مبارکباد — اللہ مزید کامیابیاں عطا فرمائے', en: 'Heartfelt congratulations on your success — may many more follow' },
     w_thanks: { ur: 'آپ کی محبت اور ساتھ کا دل سے شکریہ — آپ کی موجودگی ہی سب سے بڑا تحفہ ہے', en: 'Thank you from the bottom of my heart — your presence is the greatest gift' },
-    w_getwell: { ur: 'اللہ آپ کو جلد مکمل صحت عطا فرمائے — ہماری دعائیں آپ کے ساتھ ہیں', en: 'Wishing you a speedy and full recovery — our prayers are with you' }
+    w_getwell: { ur: 'اللہ آپ کو جلد مکمل صحت عطا فرمائے — ہماری دعائیں آپ کے ساتھ ہیں', en: 'Wishing you a speedy and full recovery — our prayers are with you' },
+    w_photo: { ur: 'آپ کی تصویر کے ساتھ، دل سے نیک تمنائیں — یہ دن آپ کے لیے یادگار ہو', en: 'With your photo and all our love — wishing you a day as wonderful as you are' }
   };
 
   /* ---------- 1. Mehndi ---------- */
@@ -313,12 +315,13 @@
     aqeeqa: ['mint', 'peach', 'ivoryRose', 'sage', 'teal', 'navyBlush'],
     anniversary: ['charcoal', 'ivoryRose', 'maroon', 'plum', 'roseGold', 'midnight'],
     housewarming: ['teal', 'sage', 'peach', 'ivoryRose', 'emerald', 'charcoal'],
-    w_eid: ['plum', 'midnight', 'roseGold', 'charcoal', 'navyBlush', 'teal'],
+    w_eid: ['plum', 'midnight', 'charcoal', 'navyBlush', 'teal', 'emerald'],
     w_ramadan: ['midnight', 'plum', 'charcoal', 'maroon', 'teal', 'navyBlush'],
-    w_birthday: ['purple', 'roseGold', 'peach', 'henna', 'mint', 'navyBlush'],
+    w_birthday: ['plum', 'peach', 'henna', 'mint', 'navyBlush', 'charcoal'],
     w_congrats: ['charcoal', 'emerald', 'navyBlush', 'plum', 'teal', 'ivoryRose'],
-    w_thanks: ['peach', 'sage', 'ivoryRose', 'mint', 'roseGold', 'teal'],
-    w_getwell: ['mint', 'sage', 'peach', 'ivoryRose', 'teal', 'navyBlush']
+    w_thanks: ['peach', 'sage', 'ivoryRose', 'mint', 'teal', 'navyBlush'],
+    w_getwell: ['mint', 'sage', 'peach', 'ivoryRose', 'teal', 'navyBlush'],
+    w_photo: ['plum', 'peach', 'mint', 'navyBlush', 'charcoal', 'teal']
   };
   const CATPHOTO = {
     mehndi: PHOTO.poppy, barat: PHOTO.couple, walima: PHOTO.aisle, nikah: PHOTO.rose,
@@ -567,6 +570,86 @@
     });
   }
 
+  /* Photo wishing cards: card ke ooper tasveer ka frame — user apni
+     photo laga sakta hai (editor mein photo par tap karein → Change image) */
+  const MASKN = {
+    arch: { ur: 'محراب', en: 'Arch' },
+    round: { ur: 'نرم کونے', en: 'Soft corners' },
+    circle: { ur: 'گول', en: 'Circle' }
+  };
+  function genericWishPhoto(cat, pal, mask, photoUrl, isPremium) {
+    return function (l) {
+      const s = ST[l], { u, T } = mk(l);
+      const title = pal.title, body = pal.body, accent = pal.accent;
+      const bg = { type: pal.type, c1: pal.c1, c2: pal.c2, angle: pal.angle || 180, overlay: 0 };
+      const dec = [sh('frame', 36, 36, 1008, 1368, { stroke: accent, sw: 5 })];
+      if (isPremium) dec.unshift(...premiumDec(accent));
+      const box = { x: 140, w: 800 };
+      const big = isPremium;
+      const tagSize = big ? [96, 132] : [90, 126];
+      const nameSize = big ? [88, 116] : [82, 110];
+      const pw = mask === 'circle' ? 420 : mask === 'arch' ? 520 : 560;
+      const ph = mask === 'circle' ? 420 : mask === 'arch' ? 560 : 460;
+      const px = Math.round((1080 - pw) / 2);
+      const photo = {
+        id: uid(), type: 'image', img: E.putImage(photoUrl), x: px, y: 100, w: pw, h: ph,
+        mask, fit: 'cover', stroke: accent, sw: 5
+      };
+      const items = [
+        [T(TAG[cat][l], tagSize, 'script', title, box), 6],
+        [SH('divider', 500, 30, { stroke: accent, sw: 3 }), 14],
+        [T(INV[cat][l], [30, 32], 'body', body, box), 16],
+        [T(s.wto, nameSize, 'script', title, box), 10],
+        [T(s.wfrom, [26, 28], 'body', body, box), 12],
+        [SH('divider', 320, 30, { stroke: accent, sw: 3 }), 12],
+        [T(s.wfoot, [24, 26], 'body', body, Object.assign({}, box, { opacity: 0.85 })), 0]
+      ];
+      const bodyObjs = stack(items, 100 + ph + 40, 1340);
+      return { bg, objects: dec.concat([photo]).concat(bodyObjs) };
+    };
+  }
+
+  function genCatWishPhoto(cat, count) {
+    const pals = CATPALS[cat].map(k => PALS[k]);
+    const masks = ['arch', 'round', 'circle'];
+    const photos = [PHOTO.heart, PHOTO.rose, PHOTO.hands, PHOTO.poppy, PHOTO.couple, PHOTO.table];
+    const out = [];
+    let n = 0;
+    for (let pi = 0; pi < pals.length && n < count; pi++) {
+      for (let li = 0; li < 3 && n < count; li++) {
+        const pal = pals[pi];
+        const mask = masks[(pi + li) % masks.length];
+        const photo = photos[n % photos.length];
+        out.push({
+          id: cat + '-v' + String(n + 2).padStart(2, '0'),
+          cat, kind: 'wish',
+          name: {
+            ur: TAG[cat].ur + ' — ' + pal.n.ur + ' · ' + MASKN[mask].ur,
+            en: TAG[cat].en + ' — ' + pal.n.en + ' · ' + MASKN[mask].en
+          },
+          build: genericWishPhoto(cat, pal, mask, photo)
+        });
+        n++;
+      }
+    }
+    return out;
+  }
+
+  function genPremiumWishPhoto(cat) {
+    const pals = CATPALS[cat].slice(0, 3).map(k => PALS[k]);
+    const masks = ['arch', 'round', 'circle'];
+    const photos = [PHOTO.heart, PHOTO.rose, PHOTO.hands];
+    return pals.map((pal, i) => ({
+      id: cat + '-p0' + (i + 1),
+      cat, kind: 'wish', premium: true, badge: '★ Premium',
+      name: {
+        ur: TAG[cat].ur + ' — پریمیم ' + pal.n.ur + ' · ' + MASKN[masks[i]].ur,
+        en: TAG[cat].en + ' — Premium ' + pal.n.en + ' · ' + MASKN[masks[i]].en
+      },
+      build: genericWishPhoto(cat, pal, masks[i], photos[i], true)
+    }));
+  }
+
   g.TEMPLATES = [
     { id: 'mehndi', cat: 'mehndi', name: { ur: 'مہندی — سبز و سنہری', en: 'Mehndi — Green & Gold' }, build: mehndi },
     ...genPremium('mehndi'), ...genCat('mehndi', 17),
@@ -592,6 +675,7 @@
     ...genPremiumWish('w_congrats'), ...genCatWish('w_congrats', 9),
     ...genPremiumWish('w_thanks'), ...genCatWish('w_thanks', 9),
     ...genPremiumWish('w_getwell'), ...genCatWish('w_getwell', 9),
+    ...genPremiumWishPhoto('w_photo'), ...genCatWishPhoto('w_photo', 9),
     { id: 'blank', cat: 'blank', name: { ur: 'خالی کارڈ', en: 'Blank card' }, build: blank }
   ];
 })(window);

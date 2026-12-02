@@ -27,23 +27,21 @@ body.en{font-family:'Poppins','Noto Naskh Arabic',system-ui,sans-serif}
 .modebtn:active{transform:scale(.96)}
 .modebtn.on{background:var(--g);border-color:var(--g);color:#fff;box-shadow:0 4px 14px rgba(15,92,74,.3)}
 
-/* Wishing mode: alag vibe — gulabi/banafshi, narm aur jashn wali */
+/* Wishing mode: alag vibe — halka mauve + narm sunahri, zyada naram */
 body.wishing{
-  --g:#7b2d5e; --g2:#5e2148; --g3:#4a1839; --gold:#e8a0b8; --gold2:#f2c4d3;
-  --bg:#fdf3f7;
+  --g:#6e4f6a; --g2:#573d55; --g3:#453044; --gold:#c8a15a; --gold2:#dcc184;
+  --bg:#faf6f9;
   background:
-    radial-gradient(circle at 10% 6%, rgba(232,160,184,.16), transparent 42%),
-    radial-gradient(circle at 90% 18%, rgba(123,45,94,.10), transparent 42%),
-    radial-gradient(circle at 50% 110%, rgba(232,160,184,.10), transparent 45%),
-    radial-gradient(rgba(123,45,94,.06) 1px, transparent 1.5px),
+    radial-gradient(circle at 10% 6%, rgba(200,161,90,.10), transparent 42%),
+    radial-gradient(circle at 90% 18%, rgba(110,79,106,.08), transparent 42%),
+    radial-gradient(circle at 50% 110%, rgba(200,161,90,.07), transparent 45%),
+    radial-gradient(rgba(110,79,106,.05) 1px, transparent 1.5px),
     var(--bg);
   background-size:auto,auto,auto,26px 26px,auto;
 }
-body.wishing .hbar{background:linear-gradient(120deg,rgba(74,24,57,.94),rgba(123,45,94,.9) 60%,rgba(156,61,114,.92));border-bottom-color:rgba(232,160,184,.7)}
-body.wishing .brand img{box-shadow:0 0 0 2px rgba(232,160,184,.8),0 2px 8px rgba(0,0,0,.3)}
-body.wishing .modebtn.on{background:linear-gradient(120deg,#e8a0b8,#d16a93);border-color:#d16a93;color:#fff;box-shadow:0 4px 14px rgba(123,45,94,.35)}
-body.wishing .catselect{border-color:#e8a0b8;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"),linear-gradient(120deg,#e8a0b8,#d16a93);color:#fff}
-body.wishing .pill.install{background:linear-gradient(120deg,#f2c4d3,#e8a0b8);border-color:#e8a0b8;color:#5e2148}
+body.wishing .hbar{background:linear-gradient(120deg,rgba(69,48,68,.94),rgba(110,79,106,.9) 60%,rgba(135,95,128,.92));border-bottom-color:rgba(200,161,90,.6)}
+body.wishing .brand img{box-shadow:0 0 0 2px rgba(200,161,90,.8),0 2px 8px rgba(0,0,0,.3)}
+body.wishing .modebtn.on{background:linear-gradient(120deg,#6e4f6a,#8a5f83);border-color:#8a5f83;color:#fff;box-shadow:0 4px 14px rgba(110,79,106,.35)}
 button{font:inherit;color:inherit;cursor:pointer}
 .hidden{display:none !important}
 
