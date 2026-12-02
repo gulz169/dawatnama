@@ -49,6 +49,15 @@ Kya naya hai (v3)
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein
   duplicate upload button hataya gaya.
+- Hero floating cards fix (2 Dec): cards chote (120x160) aur teesra card
+  right side par — ab left par 1, right par 2, saaf faasle ke saath.
+- PWA — ab ye aik installable app hai (2 Dec): phone par Chrome mein
+  "Install app" / "Add to Home screen" se install ho jati hai, home screen
+  par icon lag jata hai, app ki tarah bina browser bar ke khulti hai, aur
+  offline bhi khulti hai (service worker sw.js app ki files save kar leta
+  hai). Maskable icon bhi hai, is liye Android par icon kata nahi.
+  Nayi release par sw.js mein VERSION badha dein (v1 -> v2 ...), warna
+  purani files cache mein rehti hain.
 
 Data kahan rehta hai
 --------------------
@@ -78,4 +87,4 @@ config.js    naam / tagline
 engine.js    card drawing, PNG/PDF export engine (photo bg: fit + blur + CORS)
 templates.js 6 hand-made + generator (238 designs, 36 premium)
 app.js       home page, editor, buttons, search, photo-background panel
-manifest.json, icons/   baad mein app (PWA) banane ke liye tayyar
+manifest.json, icons/, sw.js   PWA — installable app (service worker + maskable icon)

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Dawatnama</title>
   <meta name="theme-color" content="#0f5c4a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dawatnama">
   <meta name="description" content="Dawatnama — Mehndi, Barat, Walima aur har taqreeb ke liye khoobsurat invitation cards, minutes mein banayein.">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -111,5 +114,13 @@
 <script src="engine.js"></script>
 <script src="templates.js"></script>
 <script src="app.js"></script>
+<script>
+// PWA: service worker register karein — is se app install hoti hai aur offline khulti hai.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function (e) { console.log('SW:', e); });
+  });
+}
+</script>
 </body>
 </html>
