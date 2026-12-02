@@ -56,6 +56,10 @@ Kya naya hai (v3)
   par icon lag jata hai, app ki tarah bina browser bar ke khulti hai, aur
   offline bhi khulti hai (service worker sw.js app ki files save kar leta
   hai). Maskable icon bhi hai, is liye Android par icon kata nahi.
+  Header mein sunahri "Install App" button bhi hai — dabate hi Chrome ka
+  install prompt khul jata hai; iPhone par dabane se "Share → Add to Home
+  Screen" ka tareeqa batata hai. App install ho jaye to button khud ghayab
+  ho jata hai.
   Nayi release par sw.js mein VERSION badha dein (v1 -> v2 ...), warna
   purani files cache mein rehti hain.
 

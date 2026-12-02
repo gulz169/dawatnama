@@ -48,6 +48,10 @@
       presets: 'تیار رنگ',
       toast_saved: 'ڈاؤن لوڈ ہو گیا ✓',
       toast_share: 'تصویر محفوظ ہو گئی ہے۔ اب واٹس ایپ کھول کر بھیج دیں۔',
+      install: '⬇ ایپ انسٹال کریں',
+      install_ios: 'ایپ انسٹال کرنے کے لیے Share بٹن دبائیں، پھر "Add to Home Screen" چنیں۔',
+      install_menu: 'براؤزر مینیو (⋮) سے "Install app" چنیں۔',
+      install_done: 'ایپ انسٹال ہو گئی ✓',
       leave: 'کارڈ میں کی گئی تبدیلیاں ختم ہو جائیں گی۔ واپس جائیں؟',
       new_text: 'یہاں لکھیں', working: 'تیار ہو رہا ہے…', err: 'کچھ مسئلہ ہو گیا، دوبارہ کوشش کریں'
     },
@@ -89,6 +93,10 @@
       presets: 'Presets',
       toast_saved: 'Downloaded ✓',
       toast_share: 'Image saved. Now open WhatsApp and send it.',
+      install: '⬇ Install App',
+      install_ios: 'To install: tap Share, then "Add to Home Screen".',
+      install_menu: 'Choose "Install app" from the browser menu (⋮).',
+      install_done: 'App installed ✓',
       leave: 'Your changes to this card will be lost. Go back?',
       new_text: 'Type here', working: 'Preparing…', err: 'Something went wrong, please try again'
     }
@@ -607,6 +615,40 @@
   $('#btnUndo').onclick = undo; $('#btnRedo').onclick = redo;
   $('#btnBack').onclick = closeEditor;
   $('#langBtn').onclick = () => setLang(S.lang === 'ur' ? 'en' : 'ur');
+
+  /* ---------- PWA install button ---------- */
+  let deferredPrompt = null;
+  const installBtn = $('#installBtn');
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  function showInstallBtn() { if (installBtn && !isStandalone) installBtn.classList.remove('hidden'); }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showInstallBtn();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installBtn) installBtn.classList.add('hidden');
+    toast(t('install_done'));
+  });
+  if (installBtn) {
+    if (isIOS && !isStandalone) showInstallBtn();
+    installBtn.onclick = async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          const choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') installBtn.classList.add('hidden');
+        } catch (e) { /* ignore */ }
+        deferredPrompt = null;
+      } else if (isIOS) {
+        toast(t('install_ios'), 5000);
+      } else {
+        toast(t('install_menu'), 5000);
+      }
+    };
+  }
 
   $('#chips').addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (b) { clearSearch(); S.cat = b.dataset.cat; renderHome(); }
