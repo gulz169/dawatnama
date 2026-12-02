@@ -40,61 +40,43 @@ body.en .brand b{font-family:'Playfair Display',serif;letter-spacing:.06em;font-
 .hbtns{display:flex;gap:8px;align-items:center}
 .pill.install{background:linear-gradient(120deg,var(--gold2),var(--gold));border-color:var(--gold);color:#222;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 
-/* Hero: gehri zamarrud + sunahri chamak + halki gulabi jhalak, photo ki jhalak */
+/* Hero: halka ivory + gehra sabz — saaf, roshan, card showcase ke saath */
 .hero{
-  background-image:
-    radial-gradient(ellipse at 50% -12%, rgba(246,196,83,.30), transparent 55%),
-    radial-gradient(circle at 88% 92%, rgba(122,20,50,.32), transparent 52%),
-    linear-gradient(180deg,rgba(8,58,46,.86),rgba(13,84,66,.80) 55%,rgba(8,58,46,.92)),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=70');
-  background-position:center,center,center 30%,center 30%;
-  background-size:auto,auto,auto,100% auto;
-  background-repeat:no-repeat;
-  color:#fff;text-align:center;padding:24px 18px 22px;position:relative;overflow:hidden;
-  animation:heroZoom 26s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(212,175,55,.16), transparent 46%),
+    radial-gradient(circle at 8% 90%, rgba(15,92,74,.08), transparent 42%),
+    linear-gradient(180deg,#fdf9ec,#f6f3ec);
+  color:var(--ink);text-align:start;padding:30px 18px 26px;position:relative;overflow:hidden;
 }
-@keyframes heroZoom{from{background-size:auto,auto,auto,100% auto}to{background-size:auto,auto,auto,114% auto}}
 .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#d4af37 30%,#f6c453 50%,#d4af37 70%,transparent);z-index:3}
-.spark{position:absolute;color:var(--gold2);opacity:.85;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
+.spark{position:absolute;color:var(--gold);opacity:.85;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
 .spark.s1{top:16%;inset-inline-start:9%;font-size:20px}
 .spark.s2{top:24%;inset-inline-end:11%;font-size:15px;animation-delay:1.1s}
 .spark.s3{bottom:20%;inset-inline-start:16%;font-size:13px;animation-delay:2s}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:.95;transform:scale(1.15) rotate(20deg)}}
-/* Floating invitation cards — mobile par neeche strip, desktop par sides par tairte hue */
-.float-cards{display:flex;justify-content:center;gap:12px;margin-top:20px;pointer-events:none;position:relative;z-index:2}
-.fcard{width:84px;height:112px;object-fit:cover;border:3px solid rgba(246,196,83,.95);outline:1px solid rgba(246,196,83,.55);outline-offset:3px;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.5);animation:floaty 8s ease-in-out infinite}
-.fcard.f1{--r:-5deg}
-.fcard.f2{--r:5deg;animation-delay:1.4s}
-.fcard.f3{--r:-4deg;animation-delay:2.6s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-8px) rotate(var(--r))}}
-@media (min-width:1100px){
-  .float-cards{position:absolute;inset:0;display:block;margin-top:0;z-index:1}
-  .fcard{position:absolute;width:120px;height:160px}
-  .fcard.f1{top:14%;inset-inline-start:4.5%}
-  .fcard.f2{top:8%;inset-inline-end:4.5%}
-  .fcard.f3{top:auto;bottom:8%;inset-inline-end:4.5%;width:96px;height:128px}
-}
-.hero-inner{max-width:760px;margin:0 auto;border:1px solid rgba(246,196,83,.5);outline:1px solid rgba(246,196,83,.28);outline-offset:7px;border-radius:4px;padding:16px 20px 14px;position:relative;z-index:2}
-.eyebrow{margin:0 0 4px;color:var(--gold2);letter-spacing:.35em;font-size:13px}
-.hero h1{margin:0 0 6px;font-size:28px;line-height:1.5;color:#ffe9a8}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .hero h1{background:linear-gradient(115deg,#fdf3c4 0%,#f6c453 40%,#e8b64c 62%,#fff2b0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-}
-body.en .hero h1{font-family:'Playfair Display',serif;font-size:30px;line-height:1.2}
-.hero p{margin:0;color:rgba(255,255,255,.88);line-height:1.7}
-.searchwrap{position:relative;max-width:520px;margin:14px auto 0}
+.hero-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:40px;position:relative;z-index:2}
+.hero-copy{flex:1;min-width:0}
+.hero .eyebrow{margin:0 0 6px;color:#9a7b1e;letter-spacing:.35em;font-size:13px;font-weight:600}
+.hero h1{margin:0 0 8px;font-size:32px;line-height:1.5;color:var(--g)}
+body.en .hero h1{font-family:'Playfair Display',serif;font-size:34px;line-height:1.2}
+.hero-copy>p{margin:0;color:var(--mut);line-height:1.7}
+.searchwrap{position:relative;max-width:520px;margin:16px 0 0}
 .searchico{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--g);opacity:.8}
 .searchwrap input{
-  width:100%;padding:11px 18px;padding-inline-start:46px;border:0;border-radius:999px;
+  width:100%;padding:11px 18px;padding-inline-start:46px;border:1px solid var(--line);border-radius:999px;
   font:inherit;font-size:15px;background:#fff;color:var(--ink);
-  box-shadow:0 10px 30px rgba(0,0,0,.25);outline:none;
+  box-shadow:0 8px 24px rgba(20,60,45,.12);outline:none;
 }
-.searchwrap input:focus{box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 3px var(--gold2)}
-.stats{display:flex;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
-.stats div{background:rgba(255,255,255,.12);border:1px solid rgba(246,196,83,.45);border-radius:14px;padding:8px 18px;min-width:100px}
-.stats b{display:block;font-size:20px;color:var(--gold2)}
+.searchwrap input:focus{box-shadow:0 8px 24px rgba(20,60,45,.12),0 0 0 3px var(--gold2)}
+.stats{display:flex;justify-content:flex-start;gap:22px;margin-top:16px;flex-wrap:wrap}
+.stats div{background:transparent;border:0;border-radius:0;padding:0;min-width:0;text-align:start}
+.stats b{display:block;font-size:22px;color:#9a7b1e}
 body.en .stats b{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:.02em}
-.stats span{font-size:13px;color:rgba(255,255,255,.85)}
+.stats span{font-size:13px;color:var(--mut)}
+/* Showcase: asli card bara, peeche doosra card jhalakta hua */
+.hero-show{position:relative;flex:0 0 280px;height:300px}
+.show-main{position:absolute;left:0;top:18px;width:200px;height:267px;object-fit:cover;border:4px solid #fff;outline:1px solid rgba(212,175,55,.8);outline-offset:3px;border-radius:8px;box-shadow:0 24px 50px rgba(20,60,45,.3);transform:rotate(-4deg)}
+.show-back{position:absolute;right:0;top:0;width:160px;height:213px;object-fit:cover;border:4px solid #fff;outline:1px solid rgba(212,175,55,.6);outline-offset:3px;border-radius:8px;box-shadow:0 18px 40px rgba(20,60,45,.25);transform:rotate(6deg)}
 
 /* Featured: Complete Wedding Set */
 .feat{
@@ -231,14 +213,17 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);
   .hbtns{gap:6px}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}
   #grid{padding:10px 12px 24px}
-  .stats{gap:10px}
-  .stats div{min-width:88px;padding:7px 12px}
+  .stats{justify-content:center;gap:16px}
   .cathead{flex-wrap:wrap}
   .privacy{padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))}
-  .hero{padding:26px 16px 20px}
-  .hero h1{font-size:25px}
-  .float-cards{margin-top:14px;gap:10px}
-  .fcard{width:64px;height:86px}
+  .hero{padding:24px 16px 20px}
+  .hero-inner{flex-direction:column;gap:18px;text-align:center}
+  .hero-copy{text-align:center}
+  .hero h1{font-size:26px}
+  .searchwrap{margin:14px auto 0}
+  .hero-show{flex:none;width:250px;height:260px;margin:0 auto}
+  .show-main{left:4px;top:14px;width:165px;height:220px}
+  .show-back{right:4px;width:135px;height:180px}
   .feat{flex-direction:column;text-align:center;padding:18px}
   .feat-art{display:none}
   .chips{flex-wrap:nowrap;justify-content:flex-start}
@@ -255,7 +240,6 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);
   .tname{display:none}
   .steps{grid-template-columns:1fr;gap:10px}
   .step{padding:14px}
-  .hero-inner{padding:18px 14px 16px}
 }
 
 /* Motion pasand na ho to animations band */
