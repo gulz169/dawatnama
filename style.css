@@ -241,3 +241,20 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid var(--line);
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
 }
+
+/* Splash — app khulte hi mor pankh phailata hai */
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 90% at 50% 18%,#177a5e 0%,#0f5c4a 42%,#07382c 100%);overflow:hidden;transition:opacity .45s ease,visibility .45s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+body.splash-on{overflow:hidden}
+.splash-glow{position:absolute;left:50%;top:44%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.5) 0%,rgba(246,196,83,.14) 45%,rgba(246,196,83,0) 70%);animation:glowPulse 1.2s ease-out both}
+.splash-logo{position:relative;width:190px;height:190px;border-radius:28px;box-shadow:0 0 0 2px rgba(212,175,55,.85),0 18px 44px rgba(0,0,0,.45);transform-origin:50% 92%;animation:bloom 1.15s cubic-bezier(.2,.7,.25,1) both}
+.splash-name{position:relative;font-family:'Playfair Display',serif;font-size:36px;font-weight:700;letter-spacing:.08em;background:linear-gradient(180deg,#ffe9a8,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .7s .45s ease both}
+.splash-sub{position:relative;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.72);animation:fadeUp .7s .6s ease both}
+@keyframes bloom{
+  0%{transform:scale(.45) translateY(46px);opacity:0;clip-path:circle(12% at 50% 90%)}
+  55%{opacity:1;clip-path:circle(58% at 50% 58%)}
+  100%{transform:scale(1) translateY(0);opacity:1;clip-path:circle(75% at 50% 50%)}
+}
+@keyframes glowPulse{0%{transform:translate(-50%,-50%) scale(.55);opacity:0}60%{opacity:.9}100%{transform:translate(-50%,-50%) scale(1.12);opacity:.55}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:480px){.splash-logo{width:160px;height:160px}.splash-name{font-size:30px}}

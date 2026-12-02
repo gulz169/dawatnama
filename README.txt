@@ -46,6 +46,8 @@ Kya naya hai (v3)
 - Naya logo aur favicon (2 Dec): AI se banaya gaya sunahra mor (golden
   peacock) gehri sabz background par — icons/icon-192.png + icon-512.png
   + icon-maskable-512.png (header, favicon aur install icon — teeno yahi).
+- Splash animation (2 Dec): app khulte hi mor wala logo pankh phailata
+  hua khulta hai (bloom + fan reveal, sunahri glow, 1.5s — tap par skip).
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein
