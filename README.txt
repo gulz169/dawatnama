@@ -63,6 +63,18 @@ Kya naya hai (v3)
 - Hero khatm (2 Dec): user ne hero bilkul hatane ko kaha — poora hero
   section delete; sirf chhoti si search bar header ke neeche rehti hai
   (category view mein woh bhi chhup jati hai).
+- Navbar redesign (2 Dec): 3-in-1 feat card hata diya (layout kharab kar
+  raha tha); search bar chhoti kar ke navbar mein daal di; category
+  selector bhi navbar mein — sunahri premium style select (options mein
+  counts, e.g. 'Mehndi (21)'); chips row hata di (select ne replace kar
+  diya). Neeche professional start: 1-2-3 steps, phir cards.
+- Wishing Cards (2 Dec): invitations se ALAG setup — header ke neeche
+  mode switch (💌 Invitations / 🎉 Wishing Cards). Wish mode mein poori
+  vibe badal jati hai (gulabi/banafshi theme, alag background); apni 6
+  categories (Eid, Ramadan, Birthday, Congratulations, Thank You, Get
+  Well Soon) × 12 designs = 72 cards (har category mein 3 Premium).
+  Wish cards mein naam/tareekh/muqam nahi — greeting, paigham, naam aur
+  'From' line. Editor wahi hai (kisi bhi text par tap kar ke badlein).
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein

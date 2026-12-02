@@ -47,13 +47,15 @@
       bism: 'بسم اللہ الرحمن الرحیم', and: '  اور  ', n1: 'حمزہ', n2: 'آمنہ',
       date: 'بروز جمعہ، 12 مارچ 2027', time: 'وقت: شام 7 بجے', venue: 'مقام: گرینڈ ہال، لاہور',
       host: 'منجانب: چوہدری محمد اسلم اینڈ فیملی', rsvp: 'رابطہ: 0300-0000000',
-      foot: 'آپ کی آمد ہماری خوشیوں میں اضافہ کرے گی'
+      foot: 'آپ کی آمد ہماری خوشیوں میں اضافہ کرے گی',
+      wto: 'عائشہ', wfrom: 'منجانب: حمزہ اور خاندان', wfoot: 'محبت اور نیک تمناؤں کے ساتھ'
     },
     en: {
       bism: 'In the name of Allah, the Most Gracious, the Most Merciful', and: ' & ', n1: 'Hamza', n2: 'Amna',
       date: 'Friday, 12 March 2027', time: 'Time: 7:00 PM', venue: 'Venue: Grand Hall, Lahore',
       host: 'Hosted by: Ch. Muhammad Aslam & Family', rsvp: 'RSVP: 0300-0000000',
-      foot: 'Your presence will make our joy complete'
+      foot: 'Your presence will make our joy complete',
+      wto: 'Ayesha', wfrom: 'With love, Hamza & Family', wfoot: 'With love and best wishes'
     }
   };
   const TAG = {
@@ -68,7 +70,13 @@
     sangeet: { ur: 'سنگیت کی رات', en: 'Sangeet Night' },
     aqeeqa: { ur: 'عقیقہ کی تقریب', en: 'Aqeeqa Ceremony' },
     anniversary: { ur: 'شادی کی سالگرہ', en: 'Wedding Anniversary' },
-    housewarming: { ur: 'نئے گھر کی دعا', en: 'Housewarming Dua' }
+    housewarming: { ur: 'نئے گھر کی دعا', en: 'Housewarming Dua' },
+    w_eid: { ur: 'عید مبارک', en: 'Eid Mubarak' },
+    w_ramadan: { ur: 'رمضان مبارک', en: 'Ramadan Mubarak' },
+    w_birthday: { ur: 'سالگرہ مبارک', en: 'Happy Birthday' },
+    w_congrats: { ur: 'مبارک ہو', en: 'Congratulations' },
+    w_thanks: { ur: 'شکریہ', en: 'Thank You' },
+    w_getwell: { ur: 'جلد صحت یاب ہوں', en: 'Get Well Soon' }
   };
   const INV = {
     mehndi: { ur: 'آپ کو مہندی کی خوبصورت تقریب میں شرکت کی دلی دعوت دی جاتی ہے', en: 'You are warmly invited to join us for the Mehndi celebration of' },
@@ -82,7 +90,13 @@
     sangeet: { ur: 'آپ کو سنگیت کی موسیقی بھری رات میں شرکت کی دعوت دی جاتی ہے', en: 'Join us for a musical Sangeet night celebrating' },
     aqeeqa: { ur: 'آپ کو عقیقہ کی مبارک تقریب میں شرکت کی دعوت دی جاتی ہے', en: 'You are invited to the blessed Aqeeqa ceremony of' },
     anniversary: { ur: 'آپ کو شادی کی سالگرہ کی خوشی میں شریک ہونے کی دعوت دی جاتی ہے', en: 'Join us as we celebrate the wedding anniversary of' },
-    housewarming: { ur: 'آپ کو ہمارے نئے گھر کی دعا میں شرکت کی دعوت دی جاتی ہے', en: 'Join us for a housewarming dua at the new home of' }
+    housewarming: { ur: 'آپ کو ہمارے نئے گھر کی دعا میں شرکت کی دعوت دی جاتی ہے', en: 'Join us for a housewarming dua at the new home of' },
+    w_eid: { ur: 'اللہ کرے یہ عید آپ کے لیے خوشیوں، برکتوں اور کامیابیوں کا پیغام لائے', en: 'May this Eid bring you joy, blessings and endless happiness' },
+    w_ramadan: { ur: 'اللہ کرے یہ رمضان آپ کے لیے رحمتوں، برکتوں اور مغفرت کا مہینہ ہو', en: 'May this Ramadan bring you mercy, blessings and forgiveness' },
+    w_birthday: { ur: 'اللہ کرے آپ کی زندگی کا ہر دن اسی طرح روشن اور خوشگوار ہو', en: 'May every day of your life shine as bright and beautiful as this one' },
+    w_congrats: { ur: 'آپ کی کامیابی پر دل کی گہرائیوں سے مبارکباد — اللہ مزید کامیابیاں عطا فرمائے', en: 'Heartfelt congratulations on your success — may many more follow' },
+    w_thanks: { ur: 'آپ کی محبت اور ساتھ کا دل سے شکریہ — آپ کی موجودگی ہی سب سے بڑا تحفہ ہے', en: 'Thank you from the bottom of my heart — your presence is the greatest gift' },
+    w_getwell: { ur: 'اللہ آپ کو جلد مکمل صحت عطا فرمائے — ہماری دعائیں آپ کے ساتھ ہیں', en: 'Wishing you a speedy and full recovery — our prayers are with you' }
   };
 
   /* ---------- 1. Mehndi ---------- */
@@ -298,12 +312,20 @@
     sangeet: ['purple', 'plum', 'charcoal', 'navyBlush', 'roseGold', 'maroon'],
     aqeeqa: ['mint', 'peach', 'ivoryRose', 'sage', 'teal', 'navyBlush'],
     anniversary: ['charcoal', 'ivoryRose', 'maroon', 'plum', 'roseGold', 'midnight'],
-    housewarming: ['teal', 'sage', 'peach', 'ivoryRose', 'emerald', 'charcoal']
+    housewarming: ['teal', 'sage', 'peach', 'ivoryRose', 'emerald', 'charcoal'],
+    w_eid: ['plum', 'midnight', 'roseGold', 'charcoal', 'navyBlush', 'teal'],
+    w_ramadan: ['midnight', 'plum', 'charcoal', 'maroon', 'teal', 'navyBlush'],
+    w_birthday: ['purple', 'roseGold', 'peach', 'henna', 'mint', 'navyBlush'],
+    w_congrats: ['charcoal', 'emerald', 'navyBlush', 'plum', 'teal', 'ivoryRose'],
+    w_thanks: ['peach', 'sage', 'ivoryRose', 'mint', 'roseGold', 'teal'],
+    w_getwell: ['mint', 'sage', 'peach', 'ivoryRose', 'teal', 'navyBlush']
   };
   const CATPHOTO = {
     mehndi: PHOTO.poppy, barat: PHOTO.couple, walima: PHOTO.aisle, nikah: PHOTO.rose,
     engagement: PHOTO.heart, birthday: PHOTO.table, complete: PHOTO.aisle, mayoun: PHOTO.poppy,
-    sangeet: PHOTO.couple, aqeeqa: PHOTO.rose, anniversary: PHOTO.hands, housewarming: PHOTO.table
+    sangeet: PHOTO.couple, aqeeqa: PHOTO.rose, anniversary: PHOTO.hands, housewarming: PHOTO.table,
+    w_eid: PHOTO.rose, w_ramadan: PHOTO.hands, w_birthday: PHOTO.table, w_congrats: PHOTO.heart,
+    w_thanks: PHOTO.poppy, w_getwell: PHOTO.rose
   };
   /* Complete (3-in-1) card ki teeno taqreebat */
   const CEV = {
@@ -427,6 +449,38 @@
     };
   }
 
+  /* Wishing cards: sirf مبارکباد — naam/tareekh/muqam nahi, bas
+     greeting, paigham, wusool-kananda ka naam aur bhejne wala */
+  function genericWish(cat, pal, layoutId, photoUrl, isPremium) {
+    return function (l) {
+      const s = ST[l], { u, T } = mk(l);
+      const isPhoto = !!photoUrl;
+      const title = isPhoto ? '#ffe9a8' : pal.title;
+      const body = isPhoto ? '#ffffff' : pal.body;
+      const accent = isPhoto ? '#f6c453' : pal.accent;
+      const bg = isPhoto
+        ? { type: 'image', img: E.putImage(photoUrl), c1: '#222222', c2: '#000000', angle: 180, overlay: 0.55, blur: 2, fit: 'cover' }
+        : { type: pal.type, c1: pal.c1, c2: pal.c2, angle: pal.angle || 180, overlay: 0 };
+      const L = decorFor(layoutId, accent, body);
+      const dec = isPremium ? premiumDec(accent).concat(L.dec) : L.dec;
+      const box = L.box;
+      const big = isPremium && layoutId !== 'arch';
+      const tagSize = big ? [96, 132] : [90, 126];
+      const nameSize = big ? [88, 116] : [82, 110];
+      const items = [];
+      if (cat === 'w_eid' || cat === 'w_ramadan') items.push([T(s.bism, [38, 26], 'cap', title, box), 14]);
+      items.push([T(TAG[cat][l], tagSize, 'script', title, box), 6]);
+      items.push([SH('divider', 500, 30, { stroke: accent, sw: 3 }), 14]);
+      items.push([T(INV[cat][l], [30, 32], 'body', body, box), 16]);
+      items.push([T(s.wto, nameSize, 'script', title, box), 10]);
+      items.push([T(s.wfrom, [26, 28], 'body', body, box), 12]);
+      items.push([SH('divider', 320, 30, { stroke: accent, sw: 3 }), 12]);
+      if (layoutId !== 'arch') items.push([T(s.wfoot, [24, 26], 'body', body, Object.assign({}, box, { opacity: 0.85 })), 0]);
+      const bodyObjs = stack(items, L.top, L.bottom);
+      return { bg, objects: dec.concat(bodyObjs) };
+    };
+  }
+
   function genCat(cat, count) {
     const pals = CATPALS[cat].map(k => PALS[k]);
     const out = [];
@@ -471,6 +525,48 @@
     });
   }
 
+  function genCatWish(cat, count) {
+    const pals = CATPALS[cat].map(k => PALS[k]);
+    const out = [];
+    let n = 0;
+    for (let pi = 0; pi < pals.length && n < count; pi++) {
+      for (let li = 0; li < 3 && n < count; li++) {
+        const layout = LAYOUTS[(pi + li) % LAYOUTS.length];
+        const photo = (n % 6 === 5) ? CATPHOTO[cat] : null;
+        const pal = pals[pi];
+        out.push({
+          id: cat + '-v' + String(n + 2).padStart(2, '0'),
+          cat, kind: 'wish',
+          name: {
+            ur: TAG[cat].ur + ' — ' + pal.n.ur + ' · ' + layout.n.ur + (photo ? ' · تصویر' : ''),
+            en: TAG[cat].en + ' — ' + pal.n.en + ' · ' + layout.n.en + (photo ? ' · Photo' : '')
+          },
+          build: genericWish(cat, pal, layout.id, photo)
+        });
+        n++;
+      }
+    }
+    return out;
+  }
+
+  function genPremiumWish(cat) {
+    const pals = CATPALS[cat].slice(0, 3).map(k => PALS[k]);
+    const layouts = ['royal', 'frame', 'arch'];
+    return pals.map((pal, i) => {
+      const layout = LAYOUTS.find(l => l.id === layouts[i]);
+      const photo = i === 2 ? CATPHOTO[cat] : null;
+      return {
+        id: cat + '-p0' + (i + 1),
+        cat, kind: 'wish', premium: true, badge: '★ Premium',
+        name: {
+          ur: TAG[cat].ur + ' — پریمیم ' + pal.n.ur + ' · ' + layout.n.ur + (photo ? ' · تصویر' : ''),
+          en: TAG[cat].en + ' — Premium ' + pal.n.en + ' · ' + layout.n.en + (photo ? ' · Photo' : '')
+        },
+        build: genericWish(cat, pal, layout.id, photo, true)
+      };
+    });
+  }
+
   g.TEMPLATES = [
     { id: 'mehndi', cat: 'mehndi', name: { ur: 'مہندی — سبز و سنہری', en: 'Mehndi — Green & Gold' }, build: mehndi },
     ...genPremium('mehndi'), ...genCat('mehndi', 17),
@@ -490,6 +586,12 @@
     ...genPremium('aqeeqa'), ...genCat('aqeeqa', 15),
     ...genPremium('anniversary'), ...genCat('anniversary', 15),
     ...genPremium('housewarming'), ...genCat('housewarming', 15),
+    ...genPremiumWish('w_eid'), ...genCatWish('w_eid', 9),
+    ...genPremiumWish('w_ramadan'), ...genCatWish('w_ramadan', 9),
+    ...genPremiumWish('w_birthday'), ...genCatWish('w_birthday', 9),
+    ...genPremiumWish('w_congrats'), ...genCatWish('w_congrats', 9),
+    ...genPremiumWish('w_thanks'), ...genCatWish('w_thanks', 9),
+    ...genPremiumWish('w_getwell'), ...genCatWish('w_getwell', 9),
     { id: 'blank', cat: 'blank', name: { ur: 'خالی کارڈ', en: 'Blank card' }, build: blank }
   ];
 })(window);

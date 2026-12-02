@@ -14,17 +14,23 @@
       home_title: 'اپنا دعوتی کارڈ خود بنائیں',
       home_sub: 'ٹیمپلیٹ چنیں، ہر چیز اپنی مرضی سے بدلیں، اور واٹس ایپ پر بھیج دیں',
       search_ph: 'کارڈ تلاش کریں… مثلاً مہندی سبز، ولیمہ محراب',
+      search_ph_wish: 'کارڈ تلاش کریں… مثلاً عید، سالگرہ، شکریہ',
       feat_title: '✦ مکمل شادی سیٹ — تینوں دعوتیں ایک جگہ',
       feat_sub: 'مہندی، بارات اور ولیمہ — تینوں تقریبات ایک ہی کارڈ پر، ایک ہی انداز میں۔',
       feat_btn: 'تینوں والے کارڈ دیکھیں',
       step1_t: 'ڈیزائن چنیں', step1_s: '238 میں سے اپنی پسند کا کارڈ چنیں — یا صرف پریمیم دیکھیں۔',
+      step1_s_wish: '72 میں سے اپنی پسند کا کارڈ چنیں — یا صرف پریمیم دیکھیں۔',
       step2_t: 'نام اور تفصیل بدلیں', step2_s: 'نام، تاریخ، مقام اور رنگ اپنی مرضی سے لکھیں۔',
+      step2_s_wish: 'مبارکباد، پیغام اور نام اپنی مرضی سے لکھیں۔',
       step3_t: 'ڈاؤن لوڈ / شیئر کریں', step3_s: 'PNG یا PDF میں محفوظ کریں، یا سیدھا واٹس ایپ پر بھیجیں۔',
       stat_designs: 'ڈیزائن', stat_cats: 'کیٹیگریز', stat_set: 'مکمل سیٹ',
       cat_all: 'سب', cat_mehndi: 'مہندی', cat_barat: 'بارات', cat_walima: 'ولیمہ', cat_nikah: 'نکاح',
       cat_engagement: 'منگنی', cat_birthday: 'سالگرہ', cat_complete: 'مکمل شادی سیٹ', cat_mayoun: 'مایوں',
       cat_sangeet: 'سنگیت', cat_aqeeqa: 'عقیقہ', cat_anniversary: 'سالگرہِ شادی', cat_housewarming: 'نئے گھر کی دعا',
       cat_premium: '★ پریمیم', cat_blank: 'خالی کارڈ',
+      mode_invite: '💌 دعوتی کارڈ', mode_wish: '🎉 مبارکبادی کارڈ',
+      cat_w_eid: 'عید', cat_w_ramadan: 'رمضان', cat_w_birthday: 'سالگرہ',
+      cat_w_congrats: 'مبارکباد', cat_w_thanks: 'شکریہ', cat_w_getwell: 'صحت یابی',
       no_result: 'اس تلاش پر کوئی کارڈ نہیں ملا — کوئی اور لفظ آزمائیں۔',
       view_all: 'سب دیکھیں',
       privacy: '🔒 آپ کا سارا ڈیٹا صرف آپ کے براؤزر میں رہتا ہے۔ ہم کچھ بھی سرور پر اپلوڈ نہیں کرتے، اور صفحہ بند کرتے ہی سب ختم ہو جاتا ہے۔',
@@ -59,17 +65,23 @@
       home_title: 'Design your own invitation card',
       home_sub: 'Pick a template, change anything you like, and send it on WhatsApp',
       search_ph: 'Search cards… e.g. mehndi green, walima arch',
+      search_ph_wish: 'Search cards… e.g. eid, birthday, thank you',
       feat_title: '✦ Complete Wedding Set — all three in one place',
       feat_sub: 'Mehndi, Barat & Walima — all three celebrations on one card, in one matching style.',
       feat_btn: 'See the 3-in-1 cards',
       step1_t: 'Pick a design', step1_s: 'Choose from 238 cards — or browse Premium only.',
+      step1_s_wish: 'Choose from 72 cards — or browse Premium only.',
       step2_t: 'Make it yours', step2_s: 'Edit the names, date, venue and colours your way.',
+      step2_s_wish: 'Edit the greeting, message and name your way.',
       step3_t: 'Download or share', step3_s: 'Save as PNG or PDF, or send straight to WhatsApp.',
       stat_designs: 'designs', stat_cats: 'categories', stat_set: 'wedding set',
       cat_all: 'All', cat_mehndi: 'Mehndi', cat_barat: 'Barat', cat_walima: 'Walima', cat_nikah: 'Nikah',
       cat_engagement: 'Engagement', cat_birthday: 'Birthday', cat_complete: 'Complete Wedding', cat_mayoun: 'Mayoun',
       cat_sangeet: 'Sangeet', cat_aqeeqa: 'Aqeeqa', cat_anniversary: 'Anniversary', cat_housewarming: 'Housewarming',
       cat_premium: '★ Premium', cat_blank: 'Blank card',
+      mode_invite: '💌 Invitations', mode_wish: '🎉 Wishing Cards',
+      cat_w_eid: 'Eid', cat_w_ramadan: 'Ramadan', cat_w_birthday: 'Birthday',
+      cat_w_congrats: 'Congratulations', cat_w_thanks: 'Thank You', cat_w_getwell: 'Get Well Soon',
       no_result: 'No card matched that search — try another word.',
       view_all: 'View all',
       privacy: '🔒 All your data stays in your browser. Nothing is uploaded to any server, and everything disappears when you close the page.',
@@ -103,11 +115,15 @@
   };
 
   const S = {
-    lang: 'en', cat: 'all', tpl: null, doc: null, sel: null, q: '',
+    lang: 'en', mode: 'invite', cat: 'all', tpl: null, doc: null, sel: null, q: '',
     undo: [], redo: [], drag: null, guides: null, scale: 1, fileMode: null, timer: null, dirty: false
   };
   const CATS = ['all', 'premium', 'complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
   const SECTIONS = ['complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
+  /* Wishing cards: alag duniya — apni categories, apne templates, apni vibe */
+  const WCATS = ['all', 'premium', 'w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell'];
+  const WSECTIONS = ['w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell'];
+  const inMode = x => (x.kind || 'invite') === S.mode;
   /* Editor mein "ready-made photos" — Unsplash, pehle se check ki hui tasveerein */
   const U200 = id => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=200&q=70';
   const U1080 = id => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=1080&q=80';
@@ -145,7 +161,10 @@
     $$('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
     $('#brandName').textContent = nm(C.name);
     $('#langBtn').textContent = S.lang === 'ur' ? 'English' : 'اردو';
-    const sr = $('#search'); if (sr) sr.placeholder = t('search_ph');
+    const sr = $('#search'); if (sr) sr.placeholder = t(S.mode === 'wish' ? 'search_ph_wish' : 'search_ph');
+    /* Wishing mode mein steps ki copy bhi alag — sirf count aur field wali line */
+    const s1s = $('[data-i18n="step1_s"]'); if (s1s && S.mode === 'wish') s1s.textContent = t('step1_s_wish');
+    const s2s = $('[data-i18n="step2_s"]'); if (s2s && S.mode === 'wish') s2s.textContent = t('step2_s_wish');
     document.title = nm(C.name) + ' — ' + nm(C.tagline);
     buildShapeMenu();
   }
@@ -155,7 +174,12 @@
   }
 
   /* ---------- home ---------- */
-  const catCount = c => c === 'all' ? TPL.length : c === 'premium' ? TPL.filter(x => x.premium).length : TPL.filter(x => x.cat === c).length;
+  const catCount = c => {
+    const list = TPL.filter(inMode);
+    if (c === 'all') return list.length;
+    if (c === 'premium') return list.filter(x => x.premium).length;
+    return list.filter(x => x.cat === c).length;
+  };
   function cardHTML(x) {
     const badge = x.badge ? '<em class="badge' + (x.premium ? ' prem' : '') + '">' + x.badge + '</em>' : '';
     return '<button class="tcard" data-id="' + x.id + '">' + badge + '<canvas></canvas><span>' + nm(x.name) + '</span></button>';
@@ -188,21 +212,22 @@
     /* Category khuli ho to sirf cards dikhein — steps gayab */
     $('#home').classList.toggle('catview', S.cat !== 'all');
     const cs = $('#catSelect');
-    if (cs) cs.innerHTML = CATS.map(c =>
+    const modeCats = S.mode === 'wish' ? WCATS : CATS;
+    if (cs) cs.innerHTML = modeCats.map(c =>
       '<option value="' + c + '"' + (S.cat === c ? ' selected' : '') + '>' + t('cat_' + c) + ' (' + catCount(c) + ')</option>').join('');
     const q = (S.q || '').trim().toLowerCase();
     const match = x => !q || (nm(x.name) + ' ' + x.name.en + ' ' + x.name.ur + ' ' + x.cat).toLowerCase().includes(q);
     let html = '';
     if (S.cat === 'all' && !q) {
-      SECTIONS.forEach(c => {
-        const list = TPL.filter(x => x.cat === c);
+      (S.mode === 'wish' ? WSECTIONS : SECTIONS).forEach(c => {
+        const list = TPL.filter(x => x.cat === c && inMode(x));
         if (!list.length) return;
         html += '<section class="catsec"><div class="cathead"><h2>' + t('cat_' + c) + ' <i>' + list.length + '</i></h2>' +
           '<button class="linklike" data-cat="' + c + '">' + t('view_all') + ' (' + list.length + ') →</button></div>' +
           '<div class="grid">' + list.slice(0, 4).map(cardHTML).join('') + '</div></section>';
       });
     } else {
-      const inCat = x => S.cat === 'all' || (S.cat === 'premium' ? !!x.premium : x.cat === S.cat);
+      const inCat = x => inMode(x) && (S.cat === 'all' || (S.cat === 'premium' ? !!x.premium : x.cat === S.cat));
       const list = TPL.filter(x => inCat(x) && match(x));
       html = list.length
         ? '<div class="grid">' + list.map(cardHTML).join('') + '</div>'
@@ -716,6 +741,15 @@
   /* ---------- start ---------- */
   const sr = $('#search');
   if (sr) sr.addEventListener('input', () => { S.q = sr.value; renderHome(); });
+  /* ---------- mode: Invitations / Wishing Cards ---------- */
+  function setMode(m) {
+    if (S.mode === m) return;
+    S.mode = m; S.cat = 'all'; clearSearch();
+    document.body.classList.toggle('wishing', m === 'wish');
+    $$('.modebtn').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    applyI18n(); renderHome(); window.scrollTo({ top: 0 });
+  }
+  $$('.modebtn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   applyI18n(); renderHome();
   window.__app = { S, openEditor, TPL };   // testing ke liye
 })();
