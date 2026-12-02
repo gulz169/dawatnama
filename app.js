@@ -185,10 +185,11 @@
     const sr = $('#search'); if (sr) sr.value = '';
   }
   function renderHome() {
-    /* Category khuli ho to sirf cards dikhein — hero/feat/steps/chips gayab */
+    /* Category khuli ho to sirf cards dikhein — steps gayab */
     $('#home').classList.toggle('catview', S.cat !== 'all');
-    $('#chips').innerHTML = CATS.map(c =>
-      '<button class="chip ' + (S.cat === c ? 'on' : '') + '" data-cat="' + c + '">' + t('cat_' + c) + ' <i>' + catCount(c) + '</i></button>').join('');
+    const cs = $('#catSelect');
+    if (cs) cs.innerHTML = CATS.map(c =>
+      '<option value="' + c + '"' + (S.cat === c ? ' selected' : '') + '>' + t('cat_' + c) + ' (' + catCount(c) + ')</option>').join('');
     const q = (S.q || '').trim().toLowerCase();
     const match = x => !q || (nm(x.name) + ' ' + x.name.en + ' ' + x.name.ur + ' ' + x.cat).toLowerCase().includes(q);
     let html = '';
@@ -653,8 +654,8 @@
   }
 
   $('#backBtn').onclick = () => { clearSearch(); S.cat = 'all'; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  $('#chips').addEventListener('click', e => {
-    const b = e.target.closest('[data-cat]'); if (b) { clearSearch(); S.cat = b.dataset.cat; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('#catSelect').addEventListener('change', e => {
+    clearSearch(); S.cat = e.target.value; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   $('#grid').addEventListener('click', e => {
     const catBtn = e.target.closest('[data-cat]');
@@ -715,11 +716,6 @@
   /* ---------- start ---------- */
   const sr = $('#search');
   if (sr) sr.addEventListener('input', () => { S.q = sr.value; renderHome(); });
-  const fb = $('#featBtn');
-  if (fb) fb.onclick = () => {
-    clearSearch(); S.cat = 'complete'; renderHome();
-    const ch = $('#chips'); if (ch) ch.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
   applyI18n(); renderHome();
   window.__app = { S, openEditor, TPL };   // testing ke liye
 })();

@@ -32,29 +32,19 @@
   <header class="hbar">
     <button id="backBtn" class="pill backbtn" data-i18n-title="back"><span class="arr">←</span> <span data-i18n="back"></span></button>
     <div class="brand"><img src="icons/icon-192.png" alt="" width="40" height="40"><b id="brandName"></b></div>
+    <div class="navtools">
+      <div class="searchwrap navsearch">
+        <span class="searchico">⌕</span>
+        <input id="search" type="search" autocomplete="off">
+      </div>
+      <select id="catSelect" class="catselect" aria-label="Category"></select>
+    </div>
     <div class="hbtns">
       <button id="installBtn" class="pill install hidden" data-i18n="install">Install App</button>
       <button id="langBtn" class="pill"></button>
     </div>
   </header>
 
-  <div class="topsearch">
-    <div class="searchwrap">
-      <span class="searchico">⌕</span>
-      <input id="search" type="search" autocomplete="off">
-    </div>
-  </div>
-
-  <section class="feat">
-    <div class="feat-text">
-      <h2 data-i18n="feat_title"></h2>
-      <p data-i18n="feat_sub"></p>
-      <button id="featBtn" class="featbtn" data-i18n="feat_btn"></button>
-    </div>
-    <div class="feat-art" aria-hidden="true">✦</div>
-  </section>
-
-  <div id="chips" class="chips"></div>
   <section class="steps" aria-label="How it works">
     <div class="step"><b>1</b><h3 data-i18n="step1_t"></h3><p data-i18n="step1_s"></p></div>
     <div class="step"><b>2</b><h3 data-i18n="step2_t"></h3><p data-i18n="step2_s"></p></div>
