@@ -75,6 +75,14 @@ Kya naya hai (v3)
   Well Soon) × 12 designs = 72 cards (har category mein 3 Premium).
   Wish cards mein naam/tareekh/muqam nahi — greeting, paigham, naam aur
   'From' line. Editor wahi hai (kisi bhi text par tap kar ke badlein).
+- Wishing theme naram (2 Dec): gehra gulabi hata kar halka mauve +
+  narm sunahri — background halki lilac cream, header gehra mauve.
+  Wish palettes se bhi teez gulabi (roseGold/purple) hata diye.
+- Photo Wishes (2 Dec): nayi category 'تصویر والی' — 12 cards (3 Premium)
+  jin ke ooper tasveer ka frame hota hai (محراب / نرم کونے / گول).
+  Default mein achhi tasveer lagi hoti hai; editor mein photo par tap
+  kar ke 'Change image' se apni photo lagayein. Greeting bhi badal
+  sakte hain (Eid/Birthday waghera) — total wish cards ab 84.
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein

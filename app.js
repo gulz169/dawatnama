@@ -25,7 +25,7 @@
       step3_t: 'ڈاؤن لوڈ / شیئر کریں', step3_s: 'PNG یا PDF میں محفوظ کریں، یا سیدھا واٹس ایپ پر بھیجیں۔',
       stat_designs: 'ڈیزائن', stat_cats: 'کیٹیگریز', stat_set: 'مکمل سیٹ',
       cat_all: 'سب', cat_mehndi: 'مہندی', cat_barat: 'بارات', cat_walima: 'ولیمہ', cat_nikah: 'نکاح',
-      cat_engagement: 'منگنی', cat_birthday: 'سالگرہ', cat_complete: 'مکمل شادی سیٹ', cat_mayoun: 'مایوں',
+      cat_engagement: 'منگنی', cat_birthday: 'سالگرہ', cat_complete: 'مکمل شادی سیٹ', cat_royal: 'شاہی', cat_mayoun: 'مایوں',
       cat_sangeet: 'سنگیت', cat_aqeeqa: 'عقیقہ', cat_anniversary: 'سالگرہِ شادی', cat_housewarming: 'نئے گھر کی دعا',
       cat_premium: '★ پریمیم', cat_blank: 'خالی کارڈ',
       mode_invite: '💌 دعوتی کارڈ', mode_wish: '🎉 مبارکبادی کارڈ',
@@ -77,7 +77,7 @@
       step3_t: 'Download or share', step3_s: 'Save as PNG or PDF, or send straight to WhatsApp.',
       stat_designs: 'designs', stat_cats: 'categories', stat_set: 'wedding set',
       cat_all: 'All', cat_mehndi: 'Mehndi', cat_barat: 'Barat', cat_walima: 'Walima', cat_nikah: 'Nikah',
-      cat_engagement: 'Engagement', cat_birthday: 'Birthday', cat_complete: 'Complete Wedding', cat_mayoun: 'Mayoun',
+      cat_engagement: 'Engagement', cat_birthday: 'Birthday', cat_complete: 'Complete Wedding', cat_royal: 'Royal', cat_mayoun: 'Mayoun',
       cat_sangeet: 'Sangeet', cat_aqeeqa: 'Aqeeqa', cat_anniversary: 'Anniversary', cat_housewarming: 'Housewarming',
       cat_premium: '★ Premium', cat_blank: 'Blank card',
       mode_invite: '💌 Invitations', mode_wish: '🎉 Wishing Cards',
@@ -120,8 +120,8 @@
     lang: 'en', mode: 'invite', cat: 'all', tpl: null, doc: null, sel: null, q: '',
     undo: [], redo: [], drag: null, guides: null, scale: 1, fileMode: null, timer: null, dirty: false
   };
-  const CATS = ['all', 'premium', 'complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
-  const SECTIONS = ['complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
+  const CATS = ['all', 'premium', 'royal', 'complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
+  const SECTIONS = ['royal', 'complete', 'mehndi', 'barat', 'walima', 'nikah', 'engagement', 'mayoun', 'sangeet', 'aqeeqa', 'anniversary', 'birthday', 'housewarming', 'blank'];
   /* Wishing cards: alag duniya — apni categories, apne templates, apni vibe */
   const WCATS = ['all', 'premium', 'w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell', 'w_photo'];
   const WSECTIONS = ['w_eid', 'w_ramadan', 'w_birthday', 'w_congrats', 'w_thanks', 'w_getwell', 'w_photo'];
