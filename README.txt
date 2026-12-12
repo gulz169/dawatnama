@@ -83,6 +83,20 @@ Kya naya hai (v3)
   Default mein achhi tasveer lagi hoti hai; editor mein photo par tap
   kar ke 'Change image' se apni photo lagayein. Greeting bhi badal
   sakte hain (Eid/Birthday waghera) — total wish cards ab 84.
+- Royal bara update (12 Dec, v13): category 'شاہی' ab 56 ★ Premium
+  cards — sab 3-in-1 (Mehndi/Barat/Walima), sab extraordinary style.
+  8 AI frames (میرون، زمرد/نیلا/جامنی/فیروزی محراب، سیاہ سنہری،
+  عاجی، گلابی) + 48 rich frames (12 rang x 4 border styles: فریم،
+  محراب، دوہرا فریم، پٹیاں — damask pattern kinaron par gehra,
+  beech mein halka). Purane 8 flat engine wale hata diye. Home page
+  par sab se ooper. Total templates ab 378 (invitations 294).
+  Frames dobara banane hon to ~/workspace/make_royal_frames.py full.
+- Royal (11 Dec): nayi category 'شاہی' — 12 ★ Premium cards, sab
+  3-in-1 (Mehndi/Barat/Walima). 4 AI frames (میرون، زمرد محراب، نیلا
+  محراب، عاجی — frames/royal-*.jpg, beech khaali taake likhai
+  editable rahe) + 8 engine-ornate (double frame + mehrab/kone,
+  8 rang). Home page par sab se ooper dikhti hai. Total templates
+  ab 334.
 - Self-audit fixes (2 Dec): hero par design ki ginti 238 (pehle 200+ likha tha),
   khaali card ab chips mein "Blank card" ke tor par milta hai, category
   badalte hi purani search saaf ho jati hai, aur background panel mein

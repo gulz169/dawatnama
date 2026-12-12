@@ -295,10 +295,6 @@
     peach:    { n: { ur: 'آڑو', en: 'Peach Cream' },        type: 'solid',    c1: '#fff1e6', c2: '#ffffff', angle: 180, title: '#c2410c', body: '#431407', accent: '#b45309' },
     roseGold: { n: { ur: 'گلابی سنہری', en: 'Rose Gold' },    type: 'gradient', c1: '#9d174d', c2: '#500724', angle: 165, title: '#fbcfe8', body: '#fff1f2', accent: '#f9a8d4' },
     sage:     { n: { ur: 'مریمئ سبز', en: 'Sage Garden' },    type: 'solid',    c1: '#eef2e6', c2: '#ffffff', angle: 180, title: '#4d7c0f', body: '#1a2e05', accent: '#b45309' },
-    royalMaroon: { n: { ur: 'شاہی میرون فریم', en: 'Royal Maroon Frame' }, type: 'solid', c1: '#fbf3e4', c2: '#ffffff', angle: 180, title: '#6b0f1f', body: '#3a0a12', accent: '#a67c00' },
-    royalEmerald:{ n: { ur: 'زمرد محراب', en: 'Emerald Arch' },        type: 'gradient', c1: '#0b3d2e', c2: '#06231a', angle: 180, title: '#ffd700', body: '#f5e9c8', accent: '#d4af37' },
-    royalNavy:   { n: { ur: 'شاہی نیلا محراب', en: 'Royal Navy Arch' }, type: 'gradient', c1: '#0e2a4a', c2: '#081a30', angle: 180, title: '#ffd700', body: '#e8e4d0', accent: '#d4af37' },
-    royalIvory:  { n: { ur: 'عاجی سنہری فریم', en: 'Ivory Gold Frame' }, type: 'solid', c1: '#fbf6ee', c2: '#ffffff', angle: 180, title: '#8a6d1a', body: '#4a3f2a', accent: '#a67c00' }
   };
   const LAYOUTS = [
     { id: 'frame',   n: { ur: 'فریم', en: 'Frame' } },
@@ -656,47 +652,50 @@
     }));
   }
 
-  /* Royal (شاہی) — extraordinary style: 4 AI frames + 8 engine-ornate.
-     Frame wale cards mein tasveer hi design hai (koi extra decor nahi);
-     engine wale mein double frame + mehrab/kone aur premium stars. */
-  const FRAMES = [
-    { file: 'frames/royal-maroon.jpg',  pal: 'royalMaroon',  name: { ur: 'میرون فریم', en: 'Maroon Frame' },  top: 260, bottom: 1280, box: { x: 150, w: 780 } },
-    { file: 'frames/royal-emerald.jpg', pal: 'royalEmerald', name: { ur: 'زمرد محراب', en: 'Emerald Arch' },  top: 260, bottom: 1340, box: { x: 160, w: 760 } },
-    { file: 'frames/royal-navy.jpg',    pal: 'royalNavy',    name: { ur: 'نیلا محراب', en: 'Navy Arch' },     top: 260, bottom: 1340, box: { x: 160, w: 760 } },
-    { file: 'frames/royal-ivory.jpg',   pal: 'royalIvory',   name: { ur: 'عاجی فریم', en: 'Ivory Frame' },    top: 260, bottom: 1280, box: { x: 150, w: 780 } }
+  /* Royal (شاہی) — extraordinary style: 8 AI frames + 48 rich frames
+     (12 rang x 4 border styles). Frame hi design hai — beech khaali,
+     koi baked text nahi, likhai poori editable. */
+  const ROYAL_AI = [
+    { file: 'frames/royal-maroon.jpg',  name: { ur: 'میرون فریم', en: 'Maroon Frame' }, top: 260, bottom: 1280, box: { x: 150, w: 780 }, pal: { title: '#6b0f1f', body: '#3a0a12', accent: '#a67c00', c1: '#fbf3e4', c2: '#ffffff' } },
+    { file: 'frames/royal-emerald.jpg', name: { ur: 'زمرد محراب', en: 'Emerald Arch' }, top: 260, bottom: 1340, box: { x: 160, w: 760 }, pal: { title: '#ffd700', body: '#f5e9c8', accent: '#d4af37', c1: '#0b3d2e', c2: '#06231a' } },
+    { file: 'frames/royal-navy.jpg',    name: { ur: 'نیلا محراب', en: 'Navy Arch' },    top: 260, bottom: 1340, box: { x: 160, w: 760 }, pal: { title: '#ffd700', body: '#e8e4d0', accent: '#d4af37', c1: '#0e2a4a', c2: '#081a30' } },
+    { file: 'frames/royal-purple.jpg',  name: { ur: 'جامنی محراب', en: 'Purple Arch' }, top: 260, bottom: 1340, box: { x: 160, w: 760 }, pal: { title: '#ffd700', body: '#f5e9c8', accent: '#d4af37', c1: '#2e1065', c2: '#1a0626' } },
+    { file: 'frames/royal-teal.jpg',    name: { ur: 'فیروزی محراب', en: 'Teal Arch' }, top: 260, bottom: 1340, box: { x: 160, w: 760 }, pal: { title: '#ffd700', body: '#ecfdf5', accent: '#d4af37', c1: '#0a3d3a', c2: '#041a18' } },
+    { file: 'frames/royal-black.jpg',   name: { ur: 'سیاہ سنہری', en: 'Black Gold' },    top: 260, bottom: 1200, box: { x: 150, w: 780 }, pal: { title: '#ffd700', body: '#f5e9c8', accent: '#d4af37', c1: '#111111', c2: '#000000' } },
+    { file: 'frames/royal-ivory.jpg',   name: { ur: 'عاجی فریم', en: 'Ivory Frame' },   top: 260, bottom: 1280, box: { x: 150, w: 780 }, pal: { title: '#8a6d1a', body: '#4a3f2a', accent: '#a67c00', c1: '#fbf6ee', c2: '#ffffff' } },
+    { file: 'frames/royal-blush.jpg',   name: { ur: 'گلابی فریم', en: 'Blush Frame' },  top: 260, bottom: 1200, box: { x: 150, w: 780 }, pal: { title: '#8e2a3c', body: '#4a2028', accent: '#b76e79', c1: '#fdf3f3', c2: '#ffffff' } }
   ];
-  function royalDec(accent, body, variant) {
-    if (variant === 'arch') return {
-      dec: [sh('frame', 30, 30, 1020, 1380, { stroke: accent, sw: 8, gap: 14 }),
-            sh('frame', 76, 76, 928, 1288, { stroke: accent, sw: 2, gap: 8 }),
-            sh('arch', 120, 70, 840, 1300, { stroke: accent, sw: 5 }),
-            SH('crescent', 96, 96, { fill: accent, rot: -25 })],
-      box: { x: 180, w: 720 }, top: 300, bottom: 1340
-    };
-    const dec = [sh('frame', 36, 36, 1008, 1368, { stroke: accent, sw: 6 })];
-    [[84, 84], [940, 84], [84, 1300], [940, 1300]].forEach(p => {
-      dec.push(sh('ellipse', p[0], p[1], 56, 56, { fill: accent }));
-      dec.push(sh('ellipse', p[0] + 16, p[1] + 16, 24, 24, { fill: body }));
-    });
-    dec.push(sh('ellipse', 48, 640, 84, 160, { stroke: accent, sw: 2, opacity: 0.35 }));
-    dec.push(sh('ellipse', 948, 640, 84, 160, { stroke: accent, sw: 2, opacity: 0.35 }));
-    dec.push(sh('star', 524, 60, 32, 32, { fill: accent }));
-    return { dec, box: { x: 140, w: 800 }, top: 110, bottom: 1340 };
-  }
-  function genericRoyal(pal, frame, variant) {
+  /* [id, naam, dark?, title, body, accent] — dark rangon par sunahri likhai */
+  const ROYAL_CW = [
+    ['maroon',    { ur: 'شاہی میرون', en: 'Royal Maroon' }, true],
+    ['emerald',   { ur: 'زمرد سبز', en: 'Emerald' }, true],
+    ['navy',      { ur: 'شاہی نیلا', en: 'Royal Navy' }, true],
+    ['purple',    { ur: 'شاہی جامنی', en: 'Royal Purple' }, true],
+    ['teal',      { ur: 'فیروزی', en: 'Teal' }, true],
+    ['wine',      { ur: 'شرابی', en: 'Wine' }, true],
+    ['black',     { ur: 'سیاہ سنہری', en: 'Black Gold' }, true],
+    ['plum',      { ur: 'آلو بخارا', en: 'Plum' }, true],
+    ['ivory',     { ur: 'عاجی سنہری', en: 'Ivory Gold' }, false, '#8a6d1a', '#4a3f2a', '#a67c00'],
+    ['blush',     { ur: 'گلابی', en: 'Blush' }, false, '#8e2a3c', '#4a2028', '#b76e79'],
+    ['sage',      { ur: 'مریمئ سبز', en: 'Sage' }, false, '#3f5a1a', '#26331a', '#5a7a2a'],
+    ['champagne', { ur: 'شیمپین', en: 'Champagne' }, false, '#8a6d1a', '#4a3f2a', '#a67c00']
+  ];
+  /* [id, naam, top, bottom, box] */
+  const ROYAL_STYLES = [
+    ['filigree', { ur: 'فریم', en: 'Filigree' }, 240, 1240, { x: 150, w: 780 }],
+    ['arch',     { ur: 'محراب', en: 'Arch' }, 250, 1320, { x: 160, w: 760 }],
+    ['double',   { ur: 'دوہرا فریم', en: 'Double Frame' }, 230, 1210, { x: 150, w: 780 }],
+    ['bands',    { ur: 'پٹیاں', en: 'Bands' }, 260, 1180, { x: 150, w: 780 }]
+  ];
+  function genericRoyal(pal, frame) {
     return function (l) {
       const s = ST[l], { u, T } = mk(l);
       const title = pal.title, body = pal.body, accent = pal.accent;
-      const bg = frame
-        ? { type: 'image', img: E.putImage(frame.file), c1: pal.c1, c2: pal.c2, angle: 180, overlay: 0, fit: 'cover' }
-        : { type: pal.type, c1: pal.c1, c2: pal.c2, angle: pal.angle || 180, overlay: 0 };
-      const L = frame ? { dec: [], box: frame.box, top: frame.top, bottom: frame.bottom }
-        : royalDec(accent, body, variant);
-      const dec = frame ? [] : premiumDec(accent).concat(L.dec);
-      const box = L.box;
+      const bg = { type: 'image', img: E.putImage(frame.file), c1: pal.c1, c2: pal.c2, angle: 180, overlay: 0, fit: 'cover' };
+      const box = frame.box;
       const ev = CEV[l];
       const items = [
-        [T(s.bism, [32, 22], 'cap', title, box), 12],
+        [T(s.bism, [30, 20], 'cap', title, box), 12],
         [T(TAG.royal[l], [72, 102], 'script', title, box), 4],
         [T(INV.royal[l], [28, 30], 'body', body, box), 10],
         [T(s.n1 + s.and + s.n2, [66, 96], 'script', title, box), 10],
@@ -710,37 +709,33 @@
       items.push([T(s.venue, [30, 32], 'body', body, box), 4]);
       items.push([T(s.host, [26, 28], 'body', body, box), 4]);
       items.push([T(s.rsvp, [26, 28], 'body', accent, box), 0]);
-      const bodyObjs = stack(items, L.top, L.bottom);
-      return { bg, objects: dec.concat(bodyObjs) };
+      const bodyObjs = stack(items, frame.top, frame.bottom);
+      return { bg, objects: bodyObjs };
     };
   }
   function genRoyal() {
     const out = [];
-    FRAMES.forEach((f, i) => {
-      const pal = PALS[f.pal];
+    let n = 0;
+    const push = (name, pal, frame) => {
+      n++;
       out.push({
-        id: 'royal-p0' + (i + 1),
+        id: 'royal-p' + String(n).padStart(2, '0'),
         cat: 'royal', premium: true, badge: '★ Premium',
-        name: {
-          ur: TAG.royal.ur + ' — پریمیم ' + f.name.ur,
-          en: TAG.royal.en + ' — Premium ' + f.name.en
-        },
-        build: genericRoyal(pal, f, null)
+        name, build: genericRoyal(pal, frame)
       });
-    });
-    const enginePals = ['maroon', 'emerald', 'navyBlush', 'plum', 'charcoal', 'teal', 'midnight', 'ivoryRose'];
-    enginePals.forEach((k, i) => {
-      const pal = PALS[k];
-      const variant = i % 2 === 0 ? 'arch' : 'corners';
-      const vn = variant === 'arch' ? { ur: 'محراب', en: 'Arch' } : { ur: 'کونے', en: 'Corners' };
-      out.push({
-        id: 'royal-p' + String(i + 5).padStart(2, '0'),
-        cat: 'royal', premium: true, badge: '★ Premium',
-        name: {
-          ur: TAG.royal.ur + ' — پریمیم ' + pal.n.ur + ' · ' + vn.ur,
-          en: TAG.royal.en + ' — Premium ' + pal.n.en + ' · ' + vn.en
-        },
-        build: genericRoyal(pal, null, variant)
+    };
+    ROYAL_AI.forEach(f => push(
+      { ur: TAG.royal.ur + ' — پریمیم ' + f.name.ur, en: TAG.royal.en + ' — Premium ' + f.name.en },
+      f.pal, f));
+    ROYAL_CW.forEach(cw => {
+      const pal = cw[2]
+        ? { title: '#ffd700', body: '#f5e9c8', accent: '#d4af37', c1: '#222222', c2: '#000000' }
+        : { title: cw[3], body: cw[4], accent: cw[5], c1: '#fbf6ee', c2: '#ffffff' };
+      ROYAL_STYLES.forEach(st => {
+        push({
+          ur: TAG.royal.ur + ' — پریمیم ' + cw[1].ur + ' · ' + st[1].ur,
+          en: TAG.royal.en + ' — Premium ' + cw[1].en + ' · ' + st[1].en
+        }, pal, { file: 'frames/royal-' + cw[0] + '-' + st[0] + '.jpg', top: st[2], bottom: st[3], box: st[4] });
       });
     });
     return out;
